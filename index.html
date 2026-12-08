@@ -64,8 +64,6 @@ h1{font-size:clamp(58px,18.5vw,100px);letter-spacing:.01em}
 .clue .sec{display:none;margin-top:10px;padding-top:6px;border-top:2.5px dashed var(--steel);color:var(--red);font-size:25px;line-height:1;font-weight:700}
 .clue.open .sec{display:block}.clue.open .lk{color:#1f7a45;border-color:#1f7a45}
 .clue svg{width:56px;height:78px;flex:none;transform:rotate(8deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
-.clue .rd{display:block;margin-top:8px;font-family:var(--m);font-size:11px;letter-spacing:.06em;color:var(--steel)}
-.clue .rd s{display:inline-block;height:11px;vertical-align:-1px;background:var(--ink);margin:0 8px 0 4px;text-decoration:none;transform:rotate(-1deg)}
 .rat{animation:rat .55s}
 @keyframes rat{15%{transform:translate(-6px,2px) rotate(-3deg)}30%{transform:translate(6px,-2px) rotate(3deg)}45%{transform:translate(-5px,0) rotate(-2deg)}60%{transform:translate(5px,1px) rotate(2deg)}80%{transform:translate(-2px,0)}}
 .cls{display:table;margin:30px auto 0;font-family:var(--m);font-size:15px;color:#ff6b7d;border:3px solid #ff6b7d;padding:6px 14px;transform:rotate(-2.5deg);text-align:center}
@@ -126,7 +124,7 @@ h1{font-size:clamp(58px,18.5vw,100px);letter-spacing:.01em}
 
 <section class="ev">
 <div class="hd"><div class="sc r1"><div class="pp t2" style="padding:16px 26px 20px"><p class="kk">5 MYSTERY STOPS</p><h2>THE EVIDENCE</h2></div></div>
-<p class="sub">Five exhibits. No explanations.<br>Tap a card to rattle the vault for a hint.</p></div>
+<p class="sub">Five exhibits. Five secrets I've been keeping for you.<br>Tap a card to coax out a whisper.</p></div>
 <div class="grid" id="grid"></div>
 <div class="cls">THE FULL PLAN REMAINS CLASSIFIED.</div>
 </section>
@@ -171,16 +169,15 @@ b.globalAlpha=.75;b.fillStyle='#e8f0ff';for(const s of snow){s.y+=s.v;s.x+=Math.
 f.clearRect(0,0,W,H);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.l-=.014;f.globalAlpha=Math.max(p.l,0);f.fillStyle=p.c;if(p.sq)f.fillRect(p.x,p.y,6,9);else{f.beginPath();f.arc(p.x,p.y,2.2,0,6.3);f.fill()}}
 requestAnimationFrame(loop)}loop();
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))boom(e.clientX,e.clientY)});
-const C=[['EXHIBIT 01','THE STILL','One blink, and the moment stays forever.','Practise your best side.','██:██','████████'],
-['EXHIBIT 02','GLASS FLOOR','A floor that holds its breath. Every step leaves a line.','Hold on tight. Mostly to me.','██:██','██████'],
-['EXHIBIT 03','THE KNOT','Something is tied up in all of this. Only you can undo it.','No shaking. No guessing. No peeking.','██:██','█████████'],
-['EXHIBIT 04','00:00','When both hands point straight up, a tiny flame will ask you something.','Have your wish ready before the clock is.','██:██','█████'],
-['EXHIBIT 05','LAST COURSE','Somewhere, a table already knows your name.','Skip lunch. Trust me.','██:██','███████']];
+const C=[['EXHIBIT 01','BORROWED LIGHT','I want to steal one second of you and keep it somewhere time can\'t reach.','Bring the smile you only ever give me.'],
+['EXHIBIT 02','THIN SILVER','We\'ll write our names on something that forgets by morning. I\'ll be the reason you don\'t fall.','Cold hands are allowed. Mine are warm.'],
+['EXHIBIT 03','THE KNOT','Some things I couldn\'t say out loud, so I hid them. Only your hands can undo it.','Patience, love. The best things are folded, not rushed.'],
+['EXHIBIT 04','THE TURNING','At the exact second you become twenty, I want to be the first thing you see.','Close your eyes when it goes dark. Wish for something greedy.'],
+['EXHIBIT 05','TWO CHAIRS','Somewhere, two chairs are already facing each other, waiting for us to stay a while.','Come hungry. For everything.']];
 const tag=n=>`<svg viewBox="0 0 80 112" aria-hidden="true"><path d="M40 0q-14 10 0 22" fill="none" stroke="#8a6a3a" stroke-width="2"/><path d="M14 30L40 14l26 16v78H14z" fill="#f4ead6" stroke="#1a2a5c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="27" r="5" fill="#e5cca2" stroke="#1a2a5c" stroke-width="2"/><text x="40" y="50" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="9" fill="#b3172f" letter-spacing=".5">CASE Nº</text><text x="40" y="82" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="30" fill="#1a2a5c">0${n}</text><path d="M22 90q18-5 36 0" stroke="#b3172f" stroke-width="3" fill="none" stroke-linecap="round"/><text x="40" y="104" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="11" fill="#4a6fb5">???</text></svg>`;
-const bar=t=>`<s style="width:${t.length*7}px"></s>`;
 C.forEach((c,i)=>{const w=document.createElement('div');w.className='sc '+(i%2?'r2':'r1')+(i%2?'':' gt');
-w.innerHTML=`<button class="clue ${i%2?'t1':'t2'}"><span class="bd"><span class="t">${c[0]}</span><b>${c[1]}</b><p>${c[2]}</p><span class="rd">WHEN${bar(c[4])}WHERE${bar(c[5])}</span><span class="lk">LOCKED</span><span class="sec"></span></span>${tag(i+1)}</button>`;
-const k=w.firstChild;k.onclick=()=>{k.classList.remove('rat');void k.offsetWidth;k.classList.add('rat');const o=k.classList.toggle('open');k.querySelector('.sec').textContent='🗝 Hint: '+c[3];k.querySelector('.lk').textContent=o?'UNSEALED':'LOCKED';const r=k.getBoundingClientRect();if(o)boom(r.left+r.width/2,r.top+20,24)};
+w.innerHTML=`<button class="clue ${i%2?'t1':'t2'}"><span class="bd"><span class="t">${c[0]}</span><b>${c[1]}</b><p>${c[2]}</p><span class="lk">LOCKED</span><span class="sec"></span></span>${tag(i+1)}</button>`;
+const k=w.firstChild;k.onclick=()=>{k.classList.remove('rat');void k.offsetWidth;k.classList.add('rat');const o=k.classList.toggle('open');k.querySelector('.sec').textContent='🗝 '+c[3];k.querySelector('.lk').textContent=o?'UNSEALED':'LOCKED';const r=k.getBoundingClientRect();if(o)boom(r.left+r.width/2,r.top+20,24)};
 $('#grid').append(w)});
 const I=['Keep the evening free.','Wear something you feel good in.','Bring a jacket. Don\'t ask why.','Bring your appetite.','Expect the unexpected.'];
 I.forEach(s=>{const l=document.createElement('li');l.tabIndex=0;l.setAttribute('role','checkbox');l.setAttribute('aria-checked','false');l.innerHTML='<i>✓</i><span></span>';l.lastChild.textContent=s;$('#chk').append(l)});
